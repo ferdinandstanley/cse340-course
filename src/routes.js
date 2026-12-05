@@ -46,10 +46,39 @@ import {
 
 import { testErrorPage } from './controllers/errors.js';
 
+import {
+    showUserRegistrationForm,
+    processUserRegistrationForm,
+    showLoginForm,
+    processLoginForm,
+    processLogout,
+    requireLogin,
+    showDashboard,
+    requireRole,
+    showAllUsers
+} from './controllers/users.js';
+
 const router = express.Router();
 
 // Home page
 router.get('/', showHomePage);
+
+// User Registration
+router.get('/register', showUserRegistrationForm);
+router.post('/register', processUserRegistrationForm);
+
+// User Login
+router.get('/login', showLoginForm);
+router.post('/login', processLoginForm);
+
+// User Logout
+router.get('/logout', processLogout);
+
+// Protected dashboard route
+router.get('/dashboard', requireLogin, showDashboard);
+
+// Admin-only users page
+router.get('/users', requireRole('admin'), showAllUsers);
 
 // Organizations
 router.get('/organizations', showOrganizationsPage);

@@ -1,10 +1,10 @@
 
 import 'dotenv/config';
 import express from 'express';
+import session from 'express-session';
 
 import { testConnection } from './src/models/db.js';
 import router from './src/routes.js';
-import session from 'express-session';
 import flashMiddleware from './src/middleware/flash.js';
 
 const app = express();
@@ -32,6 +32,13 @@ app.use(session({
         maxAge: 1000 * 60 * 60 * 24
     }
 }));
+
+// Make login status available to EJS templates
+app.use((req, res, next) => {
+    res.locals.isLoggedIn = !!req.session.user;
+    res.locals.currentUser = req.session.user || null;
+    next();
+});
 
 // Configure flash messages
 app.use(flashMiddleware);
@@ -92,4 +99,3 @@ testConnection()
     .catch((error) => {
         console.error('DATABASE CONNECTION TEST FAILED:', error);
     });
-
