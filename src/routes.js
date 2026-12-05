@@ -84,19 +84,23 @@ router.get('/users', requireRole('admin'), showAllUsers);
 router.get('/organizations', showOrganizationsPage);
 router.get('/organization/:id', showOrganizationDetailsPage);
 
-// Create organization
-router.get('/new-organization', showNewOrganizationForm);
+// Create organization - Admin only
+router.get('/new-organization', requireRole('admin'), showNewOrganizationForm);
+
 router.post(
     '/new-organization',
+    requireRole('admin'),
     organizationValidation,
     checkNewOrganizationData,
     processNewOrganizationForm
 );
 
-// Edit organization
-router.get('/edit-organization/:id', showEditOrganizationForm);
+// Edit organization - Admin only
+router.get('/edit-organization/:id', requireRole('admin'), showEditOrganizationForm);
+
 router.post(
     '/edit-organization/:id',
+    requireRole('admin'),
     organizationValidation,
     checkOrganizationData,
     processEditOrganizationForm
@@ -105,19 +109,23 @@ router.post(
 // Projects
 router.get('/projects', showProjectsPage);
 
-// Create project
-router.get('/new-project', showNewProjectForm);
+// Create project - Admin only
+router.get('/new-project', requireRole('admin'), showNewProjectForm);
+
 router.post(
     '/new-project',
+    requireRole('admin'),
     projectValidation,
     checkProjectData,
     processNewProjectForm
 );
 
-// Edit project
-router.get('/edit-project/:id', showEditProjectForm);
+// Edit project - Admin only
+router.get('/edit-project/:id', requireRole('admin'), showEditProjectForm);
+
 router.post(
     '/edit-project/:id',
+    requireRole('admin'),
     projectValidation,
     checkEditProjectData,
     processEditProjectForm
@@ -130,28 +138,38 @@ router.get('/project/:id', showProjectDetailsPage);
 router.get('/categories', showCategoriesPage);
 router.get('/category/:id', showCategoryDetailsPage);
 
-// Create category
-router.get('/new-category', showNewCategoryForm);
+// Create category - Admin only
+router.get('/new-category', requireRole('admin'), showNewCategoryForm);
+
 router.post(
     '/new-category',
+    requireRole('admin'),
     categoryValidation,
     checkNewCategoryData,
     processNewCategoryForm
 );
 
-// Edit category
-router.get('/edit-category/:id', showEditCategoryForm);
+// Edit category - Admin only
+router.get('/edit-category/:id', requireRole('admin'), showEditCategoryForm);
+
 router.post(
     '/edit-category/:id',
+    requireRole('admin'),
     categoryValidation,
     checkEditCategoryData,
     processEditCategoryForm
 );
 
-// Assign categories to a project
-router.get('/assign-categories/:projectId', showAssignCategoriesForm);
+// Assign categories to a project - Admin only
+router.get(
+    '/assign-categories/:projectId',
+    requireRole('admin'),
+    showAssignCategoriesForm
+);
+
 router.post(
     '/assign-categories/:projectId',
+    requireRole('admin'),
     processAssignCategoriesForm
 );
 
