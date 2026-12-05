@@ -73,15 +73,23 @@ app.use((err, req, res, next) => {
     res.status(status).render(`errors/${template}`, context);
 });
 
-// Start server and test database connection
-app.listen(PORT, async () => {
-    try {
-        await testConnection();
-
-        console.log(`Server is running at http://127.0.0.1:${PORT}`);
-        console.log(`Environment: ${NODE_ENV}`);
-
-    } catch (error) {
-        console.error('Error connecting to the database:', error);
-    }
+// Start the Express server
+const server = app.listen(PORT, () => {
+    console.log(`Server is running at http://127.0.0.1:${PORT}`);
+    console.log(`Environment: ${NODE_ENV}`);
 });
+
+// Listen for server errors
+server.on('error', (error) => {
+    console.error('SERVER ERROR:', error);
+});
+
+// Test database connection separately
+testConnection()
+    .then(() => {
+        console.log('Database connection test completed.');
+    })
+    .catch((error) => {
+        console.error('DATABASE CONNECTION TEST FAILED:', error);
+    });
+

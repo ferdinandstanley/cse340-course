@@ -8,7 +8,16 @@ const pool = new Pool({
     connectionString: process.env.DB_URL,
     ssl: {
         rejectUnauthorized: false
-    }
+    },
+    max: 5,
+    idleTimeoutMillis: 30000,
+    connectionTimeoutMillis: 10000,
+    keepAlive: true
+});
+
+// Monitor unexpected database connection errors
+pool.on('error', (error) => {
+    console.error('POSTGRESQL POOL ERROR:', error);
 });
 
 /**
