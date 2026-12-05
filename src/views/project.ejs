@@ -52,6 +52,24 @@
             </article>
         </section>
 
+        <% if (isLoggedIn) { %>
+            <section class="volunteer-section">
+                <% if (isVolunteering) { %>
+                    <p class="success-message">
+                        You are volunteering for this project.
+                    </p>
+
+                    <a class="action-button back-button" href="/project/<%= project.project_id %>/unvolunteer">
+                        Remove My Volunteer Signup
+                    </a>
+                    <% } else { %>
+                        <a class="action-button edit-button" href="/project/<%= project.project_id %>/volunteer">
+                            Volunteer for This Project
+                        </a>
+                        <% } %>
+            </section>
+            <% } %>
+
         <div class="project-actions">
             <a class="action-button edit-button" href="/assign-categories/<%= project.project_id %>">
                 Assign Categories

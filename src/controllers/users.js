@@ -5,6 +5,7 @@ import {
     authenticateUser,
     getAllUsers
 } from '../models/users.js';
+import { getUserVolunteeredProjects } from '../models/projects.js';
 
 // Display the registration form
 export function showUserRegistrationForm(req, res) {
@@ -131,13 +132,17 @@ export const requireRole = (role) => {
 };
 
 // Display the user's dashboard
-export function showDashboard(req, res) {
+export async function showDashboard(req, res) {
     const user = req.session.user;
+
+    // Get all projects the user has volunteered for
+    const volunteeredProjects = await getUserVolunteeredProjects(user.user_id);
 
     res.render('dashboard', {
         title: 'Dashboard',
         name: user.name,
-        email: user.email
+        email: user.email,
+        volunteeredProjects
     });
 }
 

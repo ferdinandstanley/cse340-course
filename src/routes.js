@@ -30,7 +30,9 @@ import {
     showNewProjectForm,
     processNewProjectForm,
     showEditProjectForm,
-    processEditProjectForm
+    processEditProjectForm,
+    processVolunteer,
+    processRemoveVolunteer
 } from './controllers/projects.js';
 
 import {
@@ -133,6 +135,20 @@ router.post(
 
 // Individual project details
 router.get('/project/:id', showProjectDetailsPage);
+
+// Volunteer for a service project (logged-in users only)
+router.get(
+    '/project/:id/volunteer',
+    requireLogin,
+    processVolunteer
+);
+
+// Remove volunteer signup (logged-in users only)
+router.get(
+    '/project/:id/unvolunteer',
+    requireLogin,
+    processRemoveVolunteer
+);
 
 // Categories
 router.get('/categories', showCategoriesPage);

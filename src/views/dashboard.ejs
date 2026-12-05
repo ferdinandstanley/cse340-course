@@ -1,20 +1,103 @@
 <%- include('partials/header') %>
 
-    <main>
-        <h1>
-            <%= title %>
-        </h1>
+    <main class="dashboard-container">
 
-        <h2>Dashboard</h2>
+        <section class="dashboard-heading">
+            <div>
+                <p class="dashboard-eyebrow">MY ACCOUNT</p>
+                <h1>Dashboard</h1>
+                <p class="dashboard-subtitle">
+                    Welcome back, <%= name %>. Here's an overview of your account.
+                </p>
+            </div>
+        </section>
 
-        <p>Name: <%= name %>
-        </p>
-        <p>Email: <%= email %>
-        </p>
+        <section class="dashboard-grid">
 
-        <% if (currentUser && currentUser.role_name==='admin' ) { %>
-            <p><a href="/users">Manage Users</a></p>
-            <% } %>
+            <div class="dashboard-card account-card">
+                <div class="card-heading">
+                    <h2>Account Information</h2>
+                    <span class="account-status">Active</span>
+                </div>
+
+                <div class="account-details">
+                    <div class="detail-item">
+                        <span class="detail-label">Full Name</span>
+                        <strong>
+                            <%= name %>
+                        </strong>
+                    </div>
+
+                    <div class="detail-item">
+                        <span class="detail-label">Email Address</span>
+                        <strong>
+                            <%= email %>
+                        </strong>
+                    </div>
+                </div>
+            </div>
+
+            <% if (currentUser && currentUser.role_name==='admin' ) { %>
+                <div class="dashboard-card admin-card">
+                    <div class="card-icon">⚙</div>
+                    <h2>Administration</h2>
+                    <p>Manage registered users and oversee platform accounts.</p>
+                    <a href="/users" class="dashboard-button">
+                        Manage Users
+                    </a>
+                </div>
+                <% } %>
+
+                    <div class="dashboard-card volunteer-card">
+                        <div class="card-heading">
+                            <h2>My Volunteer Projects</h2>
+                            <span class="project-count">
+                                <%= volunteeredProjects ? volunteeredProjects.length : 0 %>
+                            </span>
+                        </div>
+
+                        <% if (volunteeredProjects && volunteeredProjects.length> 0) { %>
+                            <p class="section-description">
+                                Here are the projects you have signed up to support.
+                            </p>
+
+                            <div class="volunteer-list">
+                                <% volunteeredProjects.forEach(project=> { %>
+                                    <div class="volunteer-item">
+                                        <div>
+                                            <a href="/project/<%= project.project_id %>">
+                                                <strong>
+                                                    <%= project.title %>
+                                                </strong>
+                                            </a>
+                                            <p>
+                                                <%= project.organization_name %>
+                                            </p>
+                                        </div>
+
+                                        <a href="/project/<%= project.project_id %>/unvolunteer" class="remove-link">
+                                            Remove Signup
+                                        </a>
+                                    </div>
+                                    <% }); %>
+                            </div>
+
+                            <% } else { %>
+                                <div class="empty-volunteer">
+                                    <div class="empty-icon">🤝</div>
+                                    <h3>No Volunteer Projects Yet</h3>
+                                    <p>
+                                        You haven't signed up for any projects.
+                                        Explore available opportunities and make a difference.
+                                    </p>
+                                    <a href="/projects" class="dashboard-button">
+                                        Explore Projects
+                                    </a>
+                                </div>
+                                <% } %>
+                    </div>
+
+        </section>
 
     </main>
 

@@ -1,43 +1,97 @@
 <%- include('partials/header') %>
 
-    <main class="container">
-        <h1>
-            <%= title %>
-        </h1>
+    <main class="users-container">
 
-        <h2>Registered Users</h2>
+        <section class="users-heading">
+            <div>
+                <p class="users-eyebrow">ADMINISTRATION</p>
+                <h1>Registered Users</h1>
+                <p class="users-subtitle">
+                    View and manage accounts registered on the Service Network.
+                </p>
+            </div>
 
-        <% if (users.length> 0) { %>
-            <table>
-                <thead>
-                    <tr>
-                        <th>Name</th>
-                        <th>Email</th>
-                        <th>Role</th>
-                    </tr>
-                </thead>
+            <div class="users-total">
+                <span class="total-number">
+                    <%= users.length %>
+                </span>
+                <span class="total-label">Total Users</span>
+            </div>
+        </section>
 
-                <tbody>
-                    <% users.forEach(user=> { %>
-                        <tr>
-                            <td>
-                                <%= user.name %>
-                            </td>
-                            <td>
-                                <%= user.email %>
-                            </td>
-                            <td>
-                                <%= user.role_name %>
-                            </td>
-                        </tr>
-                        <% }) %>
-                </tbody>
-            </table>
-            <% } else { %>
-                <p>No registered users found.</p>
-                <% } %>
+        <section class="users-card">
 
-                    <p><a href="/dashboard">Back to Dashboard</a></p>
+            <div class="users-card-heading">
+                <div>
+                    <h2>User Directory</h2>
+                    <p>Account information and access roles</p>
+                </div>
+            </div>
+
+            <% if (users && users.length> 0) { %>
+
+                <div class="users-table-wrapper">
+                    <table class="users-table">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Email Address</th>
+                                <th>Role</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <% users.forEach(user=> { %>
+                                <tr>
+                                    <td>
+                                        <div class="user-name">
+                                            <span class="user-avatar">
+                                                <%= user.name.charAt(0).toUpperCase() %>
+                                            </span>
+                                            <strong>
+                                                <%= user.name %>
+                                            </strong>
+                                        </div>
+                                    </td>
+
+                                    <td class="user-email">
+                                        <%= user.email %>
+                                    </td>
+
+                                    <td>
+                                        <% if (user.role_name==='admin' ) { %>
+                                            <span class="role-badge admin-badge">
+                                                Administrator
+                                            </span>
+                                            <% } else { %>
+                                                <span class="role-badge user-badge">
+                                                    User
+                                                </span>
+                                                <% } %>
+                                    </td>
+                                </tr>
+                                <% }); %>
+                        </tbody>
+                    </table>
+                </div>
+
+                <% } else { %>
+
+                    <div class="users-empty">
+                        <h3>No registered users found</h3>
+                        <p>Registered accounts will appear here.</p>
+                    </div>
+
+                    <% } %>
+
+                        <div class="users-footer">
+                            <a href="/dashboard" class="back-dashboard-button">
+                                <span>&larr;</span> Back to Dashboard
+                            </a>
+                        </div>
+
+        </section>
+
     </main>
 
     <%- include('partials/footer') %>

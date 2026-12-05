@@ -152,3 +152,52 @@ export const updateProject = async (
 
     return result.rows[0];
 };
+
+// Add a user as a volunteer for a service project
+export const addVolunteer = async (userId, projectId) => {
+    const sql = `
+        INSERT INTO project_volunteers (user_id, project_id)
+        VALUES ($1, $2)
+        ON CONFLICT (user_id, project_id) DO NOTHING;
+    `;
+
+    const result = await db.query(sql, [userId, projectId]);
+
+    return result.rowCount;
+};
+
+// Remove a user as a volunteer from a service project
+export const removeVolunteer = async (userId, projectId) => {
+    const sql = `
+        DELETE FROM project_volunteers
+        WHERE user_id = $1 AND project_id = $2;
+    `;
+
+    const result = await db.query(sql, [userId, projectId]);
+
+    return result.rowCount;
+};
+
+// Get all service projects a user has volunteered for
+export const getUserVolunteeredProjects = async (userId) => {
+    const sql = `
+        SELECT
+            sp.project_id,
+            sp.title,
+            sp.description,
+            sp.location,
+            sp.date,
+            o.name AS organization_name
+        FROM project_volunteers AS pv
+        INNER JOIN service_project AS sp
+            ON pv.project_id = sp.project_id
+        INNER JOIN organization AS o
+            ON sp.organization_id = o.organization_id
+        WHERE pv.user_id = $1
+        ORDER BY sp.date ASC, sp.project_id ASC;
+    `;
+
+    const result = await db.query(sql, [userId]);
+
+    return result.rows;
+};

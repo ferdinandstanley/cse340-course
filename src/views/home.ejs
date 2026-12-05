@@ -16,19 +16,24 @@
                     opportunities in their communities.
                 </p>
 
-                <a href="/projects" class="btn-primary">
-                    Explore Service Projects
-                </a>
+                <div class="hero-actions">
+                    <a href="/projects" class="btn-primary">
+                        Explore Service Projects
+                    </a>
+
+                    <% if (isLoggedIn) { %>
+                        <a href="/dashboard" class="dashboard-btn">
+                            <span class="dashboard-icon">▦</span>
+                            My Dashboard
+                        </a>
+                        <% } %>
+                </div>
             </div>
 
             <div class="hero-image">
                 <img class="main-logo" src="/images/cse340-service-network.png" alt="CSE 340 Service Network Logo">
             </div>
         </section>
-
-        <% if (isLoggedIn) { %>
-            <p><a href="/dashboard">My Dashboard</a></p>
-            <% } %>
 
     </main>
 
