@@ -1,16 +1,20 @@
 <%- include('partials/header', { title }) %>
 
     <main class="container">
+
         <section class="page-intro">
             <h1>
                 <%= project.title %>
             </h1>
+
             <p>Learn more about this community service project.</p>
         </section>
 
         <section class="project-details">
             <article class="project-card">
+
                 <h2>Project Description</h2>
+
                 <p>
                     <%= project.description %>
                 </p>
@@ -37,24 +41,37 @@
                     <strong>Project Categories:</strong>
 
                     <% if (categories && categories.length> 0) { %>
+
                         <div class="category-tags">
+
                             <% categories.forEach(category=> { %>
+
                                 <a href="/category/<%= category.category_id %>" class="category-tag">
                                     <%= category.name %>
                                 </a>
+
                                 <% }); %>
+
                         </div>
+
                         <% } else { %>
+
                             <p>No categories assigned to this project.</p>
+
                             <% } %>
+
                 </div>
 
             </article>
         </section>
 
+        <!-- Volunteer functionality for logged-in users -->
         <% if (isLoggedIn) { %>
+
             <section class="volunteer-section">
+
                 <% if (isVolunteering) { %>
+
                     <p class="success-message">
                         You are volunteering for this project.
                     </p>
@@ -62,27 +79,40 @@
                     <a class="action-button back-button" href="/project/<%= project.project_id %>/unvolunteer">
                         Remove My Volunteer Signup
                     </a>
+
                     <% } else { %>
+
                         <a class="action-button edit-button" href="/project/<%= project.project_id %>/volunteer">
                             Volunteer for This Project
                         </a>
+
                         <% } %>
+
             </section>
+
             <% } %>
 
-        <div class="project-actions">
-            <a class="action-button edit-button" href="/assign-categories/<%= project.project_id %>">
-                Assign Categories
-            </a>
-        
-            <a class="action-button edit-button" href="/edit-project/<%= project.project_id %>">
-                Edit Project
-            </a>
-        
-            <a class="action-button back-button" href="/projects">
-                ← Back to Service Projects
-            </a>
-        </div>
+                <div class="project-actions">
+
+                    <!-- Administrator-only actions -->
+                    <% if (currentUser && currentUser.role_name==='admin' ) { %>
+
+                        <a class="action-button edit-button" href="/assign-categories/<%= project.project_id %>">
+                            Assign Categories
+                        </a>
+
+                        <a class="action-button edit-button" href="/edit-project/<%= project.project_id %>">
+                            Edit Project
+                        </a>
+
+                        <% } %>
+
+                            <a class="action-button back-button" href="/projects">
+                                ← Back to Service Projects
+                            </a>
+
+                </div>
+
     </main>
 
     <%- include('partials/footer') %>

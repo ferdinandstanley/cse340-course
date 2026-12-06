@@ -13,11 +13,15 @@
                 in our communities through service.
             </p>
 
-            <div class="project-actions">
-                <a href="/new-category" class="action-button edit-button">
-                    + Create New Category
-                </a>
-            </div>
+            <% if (currentUser && currentUser.role_name==='admin' ) { %>
+
+                <div class="project-actions">
+                    <a href="/new-category" class="action-button edit-button">
+                        + Create New Category
+                    </a>
+                </div>
+
+                <% } %>
 
         </section>
 
@@ -35,11 +39,15 @@
                             </a>
                         </h2>
 
-                        <div class="category-actions">
-                            <a href="/edit-category/<%= category.category_id %>" class="action-button edit-button">
-                                Edit Category
-                            </a>
-                        </div>
+                        <% if (currentUser && currentUser.role_name==='admin' ) { %>
+
+                            <div class="category-actions">
+                                <a href="/edit-category/<%= category.category_id %>" class="action-button edit-button">
+                                    Edit Category
+                                </a>
+                            </div>
+
+                            <% } %>
 
                     </article>
 

@@ -7,16 +7,18 @@
                 <%= title %>
             </h1>
 
-            <div class="project-actions">
-                <a href="/new-project" class="action-button edit-button">
-                    + Create New Service Project
-                </a>
-            </div>
+            <% if (currentUser && currentUser.role_name==='admin' ) { %>
+                <div class="project-actions">
+                    <a href="/new-project" class="action-button edit-button">
+                        + Create New Service Project
+                    </a>
+                </div>
+                <% } %>
 
-            <p>
-                Discover upcoming opportunities to serve,
-                volunteer, and make a difference.
-            </p>
+                    <p>
+                        Discover upcoming opportunities to serve,
+                        volunteer, and make a difference.
+                    </p>
         </section>
 
         <section class="project-grid">
@@ -55,8 +57,8 @@
 
                             <p>
                                 <strong>Date:</strong>
-                                <%= new Date(project.date).toLocaleDateString( 'en-GB' , { day: 'numeric' ,
-                                    month: 'long' , year: 'numeric' , timeZone: 'UTC' } ) %>
+                                <%= new Date(project.date).toLocaleDateString('en-GB', { day: 'numeric' , month: 'long'
+                                    , year: 'numeric' , timeZone: 'UTC' }) %>
                             </p>
 
                         </article>

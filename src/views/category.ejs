@@ -1,20 +1,28 @@
 <%- include('partials/header', { title }) %>
 
     <main class="container">
+
         <section class="page-intro">
             <h1>
                 <%= category.name %>
             </h1>
-            <p>Explore service projects under this category.</p>
+
+            <p>
+                Explore service projects under this category.
+            </p>
         </section>
 
         <section class="category-projects">
             <h2>Projects in This Category</h2>
 
             <% if (projects && projects.length> 0) { %>
+
                 <div class="project-grid">
+
                     <% projects.forEach(project=> { %>
+
                         <article class="project-card">
+
                             <h3>
                                 <a href="/project/<%= project.project_id %>">
                                     <%= project.title %>
@@ -42,12 +50,21 @@
                                 <%= project.date.toLocaleDateString('en-GB', { day: 'numeric' , month: 'long' ,
                                     year: 'numeric' , timeZone: 'UTC' }) %>
                             </p>
+
                         </article>
+
                         <% }); %>
+
                 </div>
+
                 <% } else { %>
-                    <p>No projects are currently associated with this category.</p>
+
+                    <p>
+                        No projects are currently associated with this category.
+                    </p>
+
                     <% } %>
+
         </section>
 
         <div class="project-actions">
@@ -55,6 +72,7 @@
                 ← Back to Categories
             </a>
         </div>
+
     </main>
 
     <%- include('partials/footer') %>
