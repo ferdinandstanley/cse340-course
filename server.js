@@ -9,6 +9,9 @@ import flashMiddleware from './src/middleware/flash.js';
 
 const app = express();
 
+// Trust Render's reverse proxy for secure HTTPS cookies
+app.set('trust proxy', 1);
+
 const PORT = process.env.PORT || 3000;
 const NODE_ENV = process.env.NODE_ENV || 'development';
 
@@ -21,9 +24,19 @@ app.set('views', './src/views');
 // Make NODE_ENV available in EJS templates
 app.locals.NODE_ENV = NODE_ENV;
 
+// ========================================
+// MIDDLEWARE CONFIGURATION
+// ========================================
+
+// Parse incoming form submissions
+app.use(express.urlencoded({ extended: true }));
+
+// Serve static files from the public folder
+app.use(express.static('public'));
+
 // Configure session middleware
 app.use(session({
-    secret: process.env.SESSION_SECRET,
+    secret: process.env.SESSION_SECRET || 'development-session-secret',
     resave: false,
     saveUninitialized: false,
     cookie: {
@@ -43,27 +56,24 @@ app.use((req, res, next) => {
 // Configure flash messages
 app.use(flashMiddleware);
 
-// Middleware to process form submissions
-app.use(express.urlencoded({ extended: true }));
+// ========================================
+// APPLICATION ROUTES
+// ========================================
 
-// Serve static files
-app.use(express.static('public'));
-
-// Use application routes
 app.use(router);
 
-/**
- * Handle requests for pages that do not exist (404)
- */
+// ========================================
+// ERROR HANDLING
+// ========================================
+
+// Handle requests for pages that do not exist (404)
 app.use((req, res, next) => {
     const err = new Error('Page Not Found');
     err.status = 404;
     next(err);
 });
 
-/**
- * Global error handler (404 and 500)
- */
+// Global error handler (404 and 500)
 app.use((err, req, res, next) => {
     console.error('Error occurred:', err.message);
     console.error('Stack trace:', err.stack);
@@ -80,7 +90,10 @@ app.use((err, req, res, next) => {
     res.status(status).render(`errors/${template}`, context);
 });
 
-// Start the Express server
+// ========================================
+// START EXPRESS SERVER
+// ========================================
+
 const server = app.listen(PORT, () => {
     console.log(`Server is running at http://127.0.0.1:${PORT}`);
     console.log(`Environment: ${NODE_ENV}`);
@@ -91,7 +104,10 @@ server.on('error', (error) => {
     console.error('SERVER ERROR:', error);
 });
 
-// Test database connection separately
+// ========================================
+// TEST DATABASE CONNECTION
+// ========================================
+
 testConnection()
     .then(() => {
         console.log('Database connection test completed.');
