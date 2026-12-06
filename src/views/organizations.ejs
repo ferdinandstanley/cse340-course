@@ -12,11 +12,13 @@
                 a positive difference in communities.
             </p>
 
-            <div class="project-actions">
-                <a href="/new-organization" class="action-button edit-button">
-                    + Create New Organization
-                </a>
-            </div>
+            <% if (currentUser && currentUser.role_name==='admin' ) { %>
+                <div class="project-actions">
+                    <a href="/new-organization" class="action-button edit-button">
+                        + Create New Organization
+                    </a>
+                </div>
+                <% } %>
         </section>
 
         <section class="organization-grid">
